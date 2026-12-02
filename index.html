@@ -76,31 +76,47 @@
   }
   .t{display:block;font:600 21px/1.15 var(--body);letter-spacing:-.01em;transition:color .3s}
   .d{display:block;margin-top:5px;font-size:15px;line-height:1.4;color:var(--ink-3)}
-  .links a:hover,.links a:focus-visible{padding-left:10px;border-bottom-color:var(--brass);outline:none}
-  .links a:hover .t,.links a:focus-visible .t{color:var(--brass)}
+  .links a:focus-visible{outline:none;border-bottom-color:var(--brass)}
+  .links a:focus-visible .t{color:var(--brass)}
+  @media (hover:hover){ /* hover only where a mouse exists, so taps never leave a row stuck lit */
+    .links a:hover{padding-left:10px;border-bottom-color:var(--brass)}
+    .links a:hover .t{color:var(--brass)}
+  }
 
   /* About me: opens in place */
-  :root{interpolate-size:allow-keywords}
   .about summary{
     list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer;
-    padding:20px 0;border-bottom:1px solid var(--rule);
-    transition:padding .4s var(--ease),border-color .3s;
+    padding:20px 0;border-bottom:1px solid var(--rule);-webkit-tap-highlight-color:transparent;
+    transition:padding .4s var(--ease),border-color .35s;
   }
   .about summary::-webkit-details-marker{display:none}
-  .about summary:hover,.about summary:focus-visible{padding-left:10px;border-bottom-color:var(--brass);outline:none}
-  .about summary:hover .t,.about summary:focus-visible .t{color:var(--brass)}
-  .about[open] summary{border-bottom-color:transparent;padding-left:0}
-  .plus{position:relative;width:14px;height:14px;flex:none;color:var(--ink-3);transition:color .3s}
-  .plus::before,.plus::after{content:"";position:absolute;background:currentColor;transition:transform .4s var(--ease)}
-  .plus::before{left:0;right:0;top:6.5px;height:1px}
-  .plus::after{top:0;bottom:0;left:6.5px;width:1px}
-  .about[open] .plus::after{transform:scaleY(0)}
-  .about summary:hover .plus{color:var(--brass)}
-  .about::details-content{block-size:0;overflow:clip;transition:block-size .45s var(--ease),content-visibility .45s allow-discrete}
-  .about[open]::details-content{block-size:auto}
-  .copy{padding:0 0 26px;border-bottom:1px solid var(--rule)}
-  .copy p{margin-top:16px;max-width:60ch;font-size:17px;line-height:1.7;color:var(--ink-2)}
-  .copy p:first-child{margin-top:4px;color:var(--ink)}
+  .about summary:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+  @media (hover:hover){
+    .about:not(.on) summary:hover{padding-left:10px;border-bottom-color:var(--brass)}
+    .about:not(.on) summary:hover .t{color:var(--brass)}
+  }
+  /* Open = lit: brass title, arrow pointing down. Closed = back to neutral. */
+  .about.on summary{border-bottom-color:transparent}
+  .about.on .t{color:var(--brass)}
+  .arrow{
+    width:18px;height:18px;flex:none;color:var(--brass);opacity:0;transform:translateY(-8px);
+    transition:opacity .2s,transform .3s var(--ease);
+  }
+  .arrow path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .25s}
+  .about.on .arrow{opacity:1;transform:none;transition:opacity .3s .1s,transform .5s var(--ease) .1s;animation:nudge .7s .55s var(--ease) 1}
+  .about.on .arrow path{stroke-dashoffset:0;transition:stroke-dashoffset .5s var(--ease) .1s}
+  @keyframes nudge{0%,100%{transform:none}45%{transform:translateY(4px)}}
+
+  .copy{overflow:hidden}
+  .inner{padding:0 0 26px;border-bottom:1px solid var(--rule);transition:border-color .35s}
+  .about.on .inner{border-bottom-color:var(--brass)}
+  .inner p{margin-top:16px;max-width:60ch;font-size:17px;line-height:1.7;color:var(--ink-2)}
+  .inner p:first-child{margin-top:4px;color:var(--ink)}
+
+  .inner p.edu{margin-top:22px;padding-top:16px;border-top:1px solid var(--rule);font-size:15px;color:var(--ink-3)}
+  .mods{list-style:none;margin:2px 0 0}
+  .mods li{padding:13px 0;border-top:1px solid var(--rule);font-size:17px;color:var(--ink)}
+  .mods li:first-child{border-top:0}
 
   .socials{display:flex;gap:26px;margin-top:36px}
   .tlink{
@@ -132,12 +148,29 @@
     <!-- Edit href and title. Copy an <li> to add more. -->
     <ul class="links first">
       <li><details class="about">
-        <summary><span class="t">About me</span><span class="plus" aria-hidden="true"></span></summary>
-        <div class="copy">
-          <p>Dan Marino is a dedicated aesthetician who has been perfecting his craft since graduating in 2014. After starting his career in hospitality, he quickly discovered his passion for providing personalized skincare solutions in a medical setting.</p>
+        <summary><span class="t">About me</span><svg class="arrow" viewBox="0 0 18 18" aria-hidden="true"><path pathLength="1" d="M9 2.5v12M3.8 9.6L9 14.8l5.2-5.2"/></svg></summary>
+        <div class="copy"><div class="inner">
+          <p>Dan Marino is a dedicated aesthetician who has been perfecting his craft since graduating in 2017. After starting his career in hospitality, he quickly discovered his passion for providing personalized skincare solutions in a medical setting.</p>
           <p>With a focus on results-driven treatments, Dan has honed his skills at various MedSpas before joining SpaDerma. His expertise lies in advanced procedures like chemical peels, microneedling, laser treatments, and BBL/Moxi Duo, which help clients achieve healthier, more radiant skin.</p>
           <p>Dan’s commitment to his clients extends beyond treatments. He enjoys building relationships, listening to concerns, and creating tailored skincare plans. His personal experiences with sun damage and acne allow him to empathize with clients and provide compassionate, effective care.</p>
-        </div>
+          <p class="edu">Aesthetics program, G-Skin Beauty Institute, Chicago, 2017</p>
+        </div></div>
+      </details></li>
+      <li><details class="about">
+        <summary><span class="t">Modalities</span><svg class="arrow" viewBox="0 0 18 18" aria-hidden="true"><path pathLength="1" d="M9 2.5v12M3.8 9.6L9 14.8l5.2-5.2"/></svg></summary>
+        <div class="copy"><div class="inner">
+          <ul class="mods">
+            <li>DiamondGlow</li>
+            <li>SkinPen microneedling</li>
+            <li>Vivace + RF</li>
+            <li>Sciton BBL / Moxi</li>
+            <li>Hydrafacial</li>
+            <li>PCA and ViPeel chemical peels</li>
+            <li>Clear + Brilliant</li>
+            <li>Laser Genesis</li>
+            <li>PRX Derm Perfexion</li>
+          </ul>
+        </div></div>
       </details></li>
       <li><a href="https://spaderma.com/pages/book-now" target="_blank" rel="noopener">
         <span class="t">Book a session</span></a></li>
@@ -154,5 +187,38 @@
     <footer></footer>
   </main>
 
+<script>
+  // Accordion: one open at a time, slide open/closed. Without JS the rows still open as plain details.
+  (function(){
+    var items=[].slice.call(document.querySelectorAll('details.about'));
+    var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var ease='cubic-bezier(.2,.7,.2,1)';
+    function slide(d,from,to,ms,done){
+      var c=d.querySelector('.copy');
+      if(d._a)d._a.cancel();
+      if(calm){done();return;}
+      d._a=c.animate([{height:from+'px',opacity:from?1:0},{height:to+'px',opacity:to?1:0}],{duration:ms,easing:ease});
+      d._a.onfinish=function(){d._a=null;done();};
+    }
+    function openIt(d){
+      var c=d.querySelector('.copy'),start=d._a?c.offsetHeight:0;
+      d.open=true;d.classList.add('on');
+      slide(d,start,c.scrollHeight,480,function(){});
+    }
+    function closeIt(d){
+      var c=d.querySelector('.copy'),start=c.offsetHeight;
+      d.classList.remove('on');
+      slide(d,start,0,360,function(){d.open=false;});
+    }
+    items.forEach(function(d){
+      d.querySelector('summary').addEventListener('click',function(e){
+        e.preventDefault();
+        if(d.classList.contains('on')){closeIt(d);return;}
+        items.forEach(function(o){if(o!==d&&o.classList.contains('on'))closeIt(o);});
+        openIt(d);
+      });
+    });
+  })();
+</script>
 </body>
 </html>
