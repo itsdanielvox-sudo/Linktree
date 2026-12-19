@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Name</title>
+<meta name="description" content="Everything in one place.">
+<meta property="og:title" content="Your Name">
+<meta property="og:description" content="Everything in one place.">
+<meta name="theme-color" content="#0f0d0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="profile.jpg" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,500&family=Figtree:wght@400;600&display=swap">
+<script>
+  // Hold the intro until the photo is ready, so it never plays over a blank screen.
+  (function(){var r=document.documentElement;r.classList.add('wait');
+  window.__go=function(){r.classList.remove('wait');};setTimeout(window.__go,3500);})();
+</script>
+<style>
+  :root{
+    --bg:#0f0d0b; --bg-2:#1a1612;
+    --ink:#f4ede2; --ink-2:#d6cbba; --ink-3:#a39684;
+    --rule:#3a322a; --rule-2:#5a4e41;
+    --brass:#d4ae70; --brass-ink:#1a140c;
+    --display:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
+    --body:"Figtree",system-ui,sans-serif;
+    --ease:cubic-bezier(.2,.7,.2,1);
+    --expo:cubic-bezier(.16,1,.3,1);
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:var(--bg)}
+  body{
+    background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body);
+    -webkit-font-smoothing:antialiased;min-height:100dvh;
+    padding-bottom:env(safe-area-inset-bottom,0);
+  }
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+  .wrap{max-width:520px;margin:0 auto;padding:0 max(24px,env(safe-area-inset-left,0))}
+
+  /* The one memorable thing: the name, huge, set in Bodoni italic over the portrait */
+  .hero{
+    position:relative;overflow:hidden;display:flex;align-items:flex-end;
+    min-height:min(80dvh,640px);
+    background:var(--bg);
+  }
+  /* No photo yet: shorter header so the name doesn't float in empty space */
+  .hero:not(:has(img)){min-height:min(46dvh,380px)}
+  .hero img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;
+    filter:brightness(.8) contrast(1.04);
+    animation:develop 3.2s var(--expo) both; /* photo surfaces out of the dark, drifting in */
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg,rgba(15,13,11,.5) 0%,rgba(15,13,11,.05) 35%,rgba(15,13,11,.55) 68%,var(--bg) 100%);
+  }
+  .hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:28px}
+  h1{
+    font:italic 500 clamp(68px,24vw,112px)/.88 var(--display);letter-spacing:-.025em;
+    color:#f6efe4;text-shadow:0 2px 30px rgba(0,0,0,.45);
+  }
+  /* Each line of the name rises out of its own mask */
+  .ln{display:block;overflow:hidden;padding:.04em .14em .14em 0;margin:-.04em 0 -.14em}
+  .ln > span{display:block;animation:lift 1.5s var(--expo) both}
+  .ln:nth-child(1) > span{animation-delay:1.1s}
+  .ln:nth-child(2) > span{animation-delay:1.25s}
+  .bio{margin-top:20px;max-width:32ch;font-size:18px;color:var(--ink-2);animation:focus 1.4s 2.05s var(--expo) both}
+
+  /* Lead link */
+  .lead{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-top:8px;height:56px;padding:0 22px;border-radius:2px;
+    background:var(--ink);color:var(--bg);text-decoration:none;font:600 16px/1 var(--body);
+    transition:background .2s,color .2s;
+  }
+  .lead:hover{background:var(--brass);color:var(--brass-ink)}
+
+  /* Links: plain rows, title + what it is */
+  .links{list-style:none;margin-top:32px;border-top:1px solid var(--rule);animation:arrive 1.4s 2.5s var(--expo) both}
+  .links a{
+    display:block;padding:20px 0;border-bottom:1px solid var(--rule);text-decoration:none;
+    transition:padding .4s var(--ease),border-color .3s;
+  }
+  .t{display:block;font:600 21px/1.15 var(--body);letter-spacing:-.01em;transition:color .3s}
+  .d{display:block;margin-top:5px;font-size:15px;line-height:1.4;color:var(--ink-3)}
+  .links a:focus-visible{outline:none;border-bottom-color:var(--brass)}
+  .links a:focus-visible .t{color:var(--brass)}
+  @media (hover:hover){ /* hover only where a mouse exists, so taps never leave a row stuck lit */
+    .links a:hover{padding-left:10px;border-bottom-color:var(--brass)}
+    .links a:hover .t{color:var(--brass)}
+  }
+
+  /* About me: opens in place */
+  .about summary{
+    list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer;
+    padding:20px 0;border-bottom:1px solid var(--rule);-webkit-tap-highlight-color:transparent;
+    transition:padding .4s var(--ease),border-color .35s;
+  }
+  .about summary::-webkit-details-marker{display:none}
+  .about summary:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+  @media (hover:hover){
+    .about:not(.on) summary:hover{padding-left:10px;border-bottom-color:var(--brass)}
+    .about:not(.on) summary:hover .t{color:var(--brass)}
+  }
+  /* Open = lit: brass title, arrow pointing down. Closed = back to neutral. */
+  .about.on summary{border-bottom-color:transparent}
+  .about.on .t{color:var(--brass)}
+  .arrow{
+    width:18px;height:18px;flex:none;color:var(--brass);opacity:0;transform:translateY(-8px);
+    transition:opacity .2s,transform .3s var(--ease);
+  }
+  .arrow path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .25s}
+  .about.on .arrow{opacity:1;transform:none;transition:opacity .3s .1s,transform .5s var(--ease) .1s;animation:nudge .7s .55s var(--ease) 1}
+  .about.on .arrow path{stroke-dashoffset:0;transition:stroke-dashoffset .5s var(--ease) .1s}
+  @keyframes nudge{0%,100%{transform:none}45%{transform:translateY(4px)}}
+
+  /* Slide: the grid row grows from 0fr to 1fr, so the browser handles the motion itself */
+  .copy{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.32,.72,0,1)}
+  .about.on .copy{grid-template-rows:1fr}
+  .inner{min-height:0;overflow:hidden;opacity:0;transition:opacity .3s ease}
+  .about.on .inner{opacity:1;transition:opacity .55s .08s ease}
+  .inner::after{content:"";display:block;height:26px;border-bottom:1px solid var(--rule);transition:border-color .35s}
+  .about.on .inner::after{border-bottom-color:var(--brass)}
+  .inner p{margin-top:16px;max-width:60ch;font-size:17px;line-height:1.7;color:var(--ink-2)}
+  .inner p:first-child{margin-top:4px;color:var(--ink)}
+
+  .inner p.edu{margin-top:22px;padding-top:16px;border-top:1px solid var(--rule);font-size:15px;color:var(--ink-3)}
+  .mods{list-style:none;margin:2px 0 0}
+  .mods li{padding:13px 0;border-top:1px solid var(--rule);font-size:17px;color:var(--ink)}
+  .mods li:first-child{border-top:0}
+
+  .socials{display:flex;gap:26px;margin-top:36px}
+  .tlink{
+    font:600 14px/1 var(--body);color:var(--ink-2);text-decoration:none;padding:6px 0;
+    border-bottom:1px solid transparent;transition:color .2s,border-color .2s;
+  }
+  .tlink:hover{color:var(--ink);border-bottom-color:var(--rule-2)}
+
+  footer{height:72px}
+
+  .wait .hero img,.wait .ln > span,.wait .bio,.wait .links{animation-play-state:paused}
+  @keyframes develop{from{opacity:0;transform:scale(1.16)}to{opacity:1;transform:none}}
+  @keyframes lift{from{transform:translateY(112%)}to{transform:none}}
+  @keyframes focus{from{opacity:0;filter:blur(8px);transform:translateY(8px)}to{opacity:1;filter:blur(0);transform:none}}
+  @keyframes arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+  <header class="hero">
+    <!-- PHOTO: save a portrait next to this file as profile.jpg. Without one, the header stays dark and still works. -->
+    <img src="profile.jpg" alt="" fetchpriority="high" decoding="async" onerror="this.remove();window.__go&&window.__go()">
+    <div class="wrap">
+      <!-- NAME: change aria-label to your full name, and the two words below to your first and last name -->
+      <h1 aria-label="Your Name"><span class="ln" aria-hidden="true"><span>Your</span></span><span class="ln" aria-hidden="true"><span>Name</span></span></h1>
+      <!-- TAGLINE: your job title or one short line -->
+      <p class="bio">[Your title or tagline]</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- LINKS: each <li> is one row. Copy an <li> to add a row, delete one to remove it. -->
+    <ul class="links first">
+      <!-- ABOUT ME: a row that opens in place. Each <p> is one paragraph. -->
+      <li><details class="about">
+        <summary><span class="t">About me</span><svg class="arrow" viewBox="0 0 18 18" aria-hidden="true"><path pathLength="1" d="M9 2.5v12M3.8 9.6L9 14.8l5.2-5.2"/></svg></summary>
+        <div class="copy"><div class="inner">
+          <p>Hi, I’m [Your Name]. [One or two sentences on what you do, where, and for how long.]</p>
+          <p>[How you got here: your background and what drew you to this work.]</p>
+          <p>[What you offer and who it’s for.]</p>
+          <p>[How you work with people: what they can expect from you.]</p>
+          <p>[A personal note that helps people trust you.]</p>
+          <p>Questions? Send me a DM.</p>
+          <!-- Optional: training or credentials. Delete this line if you don’t need it. -->
+          <p class="edu">[Your school or certification, city, year]</p>
+        </div></div>
+      </details></li>
+      <!-- LIST: a second row that opens to a simple list (services, menu, skills). Delete this whole <li> if you don’t need it. -->
+      <li><details class="about">
+        <summary><span class="t">[Services]</span><svg class="arrow" viewBox="0 0 18 18" aria-hidden="true"><path pathLength="1" d="M9 2.5v12M3.8 9.6L9 14.8l5.2-5.2"/></svg></summary>
+        <div class="copy"><div class="inner">
+          <ul class="mods">
+            <li>[Service one]</li>
+            <li>[Service two]</li>
+            <li>[Service three]</li>
+            <li>[Service four]</li>
+          </ul>
+        </div></div>
+      </details></li>
+      <!-- LINK ROWS: put the web address in href="..." and the button text inside <span class="t"> -->
+      <li><a href="https://example.com/book" target="_blank" rel="noopener">
+        <span class="t">[Book a session]</span></a></li>
+      <li><a href="https://example.com/shop" target="_blank" rel="noopener">
+        <span class="t">[Shop my favorites]</span></a></li>
+      <li><a href="https://example.com/link-three" target="_blank" rel="noopener">
+        <span class="t">[Your link]</span></a></li>
+      <li><a href="https://example.com/link-four" target="_blank" rel="noopener">
+        <span class="t">[Your link]</span></a></li>
+      <!-- EMAIL: replace the address after mailto: -->
+      <li><a href="mailto:you@example.com">
+        <span class="t">Email me</span></a></li>
+    </ul>
+
+
+    <footer></footer>
+  </main>
+
+<script>
+  // Start the intro once the photo has loaded and decoded.
+  (function(){
+    var i=document.querySelector('.hero img'),go=window.__go;
+    if(!i){go();return;}
+    var ready=function(){(i.decode?i.decode():Promise.resolve()).then(go,go);};
+    if(i.complete)ready();else i.addEventListener('load',ready);
+  })();
+
+  // Accordion: one open at a time. CSS does the sliding; this only toggles state.
+  (function(){
+    var items=[].slice.call(document.querySelectorAll('details.about'));
+    var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function openIt(d){
+      d.open=true;
+      void d.offsetHeight;            // let the closed state render so the slide can start
+      d.classList.add('on');
+    }
+    function closeIt(d){
+      d.classList.remove('on');
+      if(calm)d.open=false;
+    }
+    items.forEach(function(d){
+      d.querySelector('.copy').addEventListener('transitionend',function(e){
+        if(e.target===this&&e.propertyName==='grid-template-rows'&&!d.classList.contains('on'))d.open=false;
+      });
+      d.querySelector('summary').addEventListener('click',function(e){
+        e.preventDefault();
+        if(d.classList.contains('on')){closeIt(d);return;}
+        items.forEach(function(o){if(o!==d&&o.classList.contains('on'))closeIt(o);});
+        openIt(d);
+      });
+    });
+  })();
+</script>
+</body>
+</html>
