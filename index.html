@@ -50,6 +50,9 @@
     padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom,0px) + 24px);
   }
   a{color:inherit}
+  /* Long-press shouldn't select text or pop up image menus on the tappable parts */
+  .hero,.strip,.row,.book{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+  .strip img{-webkit-user-drag:none;pointer-events:none}
   :focus-visible{outline:2px solid var(--glow);outline-offset:3px}
   .wrap{max-width:560px;margin:0 auto;padding:0 max(24px,env(safe-area-inset-left,0px))}
 
@@ -202,7 +205,7 @@
   .word.sm blockquote{font-size:20px;line-height:1.34}
   .word cite{display:block;margin-top:auto;padding-top:16px;font:400 15px/1.4 var(--body);font-style:normal;color:var(--ink-3)}
   @media (min-width:600px){.word{flex-basis:calc(50% - 6px)}}
-  .words.auto{scroll-snap-type:none}
+  .words{scroll-snap-type:none}
 
   /* ---------- Book bar: the one action, always in reach of a thumb ---------- */
   .book{
@@ -450,28 +453,48 @@
     [].forEach.call(cs,function(c){io.observe(c);});
   })();
 
-  // Reviews: drift slowly in a loop until someone touches, scrolls or focuses them; then they stay put.
+  // Reviews: drift slowly in a loop. A touch freezes them exactly where they are;
+  // after a few seconds without touching, the drift picks up again from that spot.
   (function(){
     var el=document.querySelector('.words');
     if(!el||calm)return;
     var orig=[].slice.call(el.children);
     orig.forEach(function(li){var c=li.cloneNode(true);c.setAttribute('aria-hidden','true');el.appendChild(c);});
-    var loopAt=0,pos=0,last=0,on=true,seen=false,raf=0,SPEED=28; // px per second
+    var loopAt=0,pos=0,last=0,on=true,seen=false,raf=0,held=false,idle=0,SPEED=28,RESUME=3500;
     function measure(){loopAt=el.children[orig.length].offsetLeft-orig[0].offsetLeft;}
     function tick(t){
       raf=0;if(!on||!seen||document.hidden){last=0;return;}
       if(last){pos+=SPEED*Math.min(t-last,64)/1000;if(pos>=loopAt)pos-=loopAt;el.scrollLeft=pos;}
       last=t;raf=requestAnimationFrame(tick);
     }
-    function go(){if(on&&!raf)raf=requestAnimationFrame(tick);}
-    function stop(){
-      if(!on)return;on=false;el.classList.remove('auto');
-      if(raf)cancelAnimationFrame(raf);raf=0;
+    function go(){if(on&&!raf){last=0;raf=requestAnimationFrame(tick);}}
+    function resumeLater(){
+      clearTimeout(idle);
+      idle=setTimeout(function(){
+        if(held)return;
+        pos=el.scrollLeft;if(pos>=loopAt){pos-=loopAt;el.scrollLeft=pos;}
+        on=true;go();
+      },RESUME);
     }
-    el.classList.add('auto');measure();addEventListener('resize',measure);
-    ['pointerdown','touchstart','wheel','keydown','focusin'].forEach(function(ev){el.addEventListener(ev,stop,{passive:true});});
-    document.addEventListener('visibilitychange',function(){last=0;go();});
-    new IntersectionObserver(function(es){seen=es[0].isIntersecting;last=0;go();},{threshold:.3}).observe(el);
+    function stop(){
+      held=true;clearTimeout(idle);
+      if(on){on=false;if(raf)cancelAnimationFrame(raf);raf=0;}
+    }
+    function release(){held=false;resumeLater();}
+    measure();addEventListener('resize',measure);
+    el.addEventListener('touchstart',stop,{passive:true});
+    el.addEventListener('pointerdown',stop,{passive:true});
+    el.addEventListener('touchend',release,{passive:true});
+    el.addEventListener('touchcancel',release,{passive:true});
+    el.addEventListener('pointerup',release,{passive:true});
+    el.addEventListener('wheel',function(){stop();release();},{passive:true});
+    // Keyboard focus pauses it too; focus that comes from a tap doesn't count.
+    el.addEventListener('focusin',function(){if(el.matches(':focus-visible'))stop();});
+    el.addEventListener('focusout',function(){if(held&&!el.contains(document.activeElement))release();});
+    // Momentum after a swipe keeps pushing the restart back until it settles.
+    el.addEventListener('scroll',function(){if(!on&&!held)resumeLater();},{passive:true});
+    document.addEventListener('visibilitychange',go);
+    new IntersectionObserver(function(es){seen=es[0].isIntersecting;go();},{threshold:.3}).observe(el);
   })();
 
   if(!calm){
