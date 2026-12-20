@@ -188,10 +188,15 @@
   @media (min-width:600px){.case{flex-basis:calc(50% - 6px)}}
 
   /* ---------- Kind words ---------- */
-  .words{list-style:none;margin-top:40px}
-  .words li + li{margin-top:28px}
-  .words blockquote{font:italic 500 25px/1.28 var(--display);letter-spacing:-.01em;color:var(--ink)}
-  .words cite{display:block;margin-top:10px;font:400 15px/1.4 var(--body);font-style:normal;color:var(--ink-3)}
+  .words{list-style:none;margin-top:36px;align-items:stretch}
+  .word{
+    flex:0 0 84%;scroll-snap-align:start;display:flex;flex-direction:column;
+    padding:22px 22px 20px;border-radius:14px;background:var(--bg-2);
+  }
+  .stars{font-size:13px;letter-spacing:3px;color:var(--glow)}
+  .word blockquote{margin-top:12px;font:italic 500 23px/1.3 var(--display);letter-spacing:-.01em;color:var(--ink)}
+  .word cite{display:block;margin-top:auto;padding-top:16px;font:400 15px/1.4 var(--body);font-style:normal;color:var(--ink-3)}
+  @media (min-width:600px){.word{flex-basis:calc(50% - 6px)}}
 
   /* ---------- Book bar: the one action, always in reach of a thumb ---------- */
   .book{
@@ -311,10 +316,15 @@
       </div>
       <p class="fine">Results vary.</p>
 
-      <!-- PLACEHOLDERS: replace with real client quotes from Dan before merging -->
-      <ul class="words">
-        <li><blockquote>“Client quote goes here.”</blockquote><cite>First name, treatment</cite></li>
-        <li><blockquote>“Second client quote goes here.”</blockquote><cite>First name, treatment</cite></li>
+      <ul class="words strip" tabindex="0" aria-label="Client reviews, scroll sideways">
+        <li class="word"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Always kind, never pushy, patiently listens to my concerns and helps develop a plan to reach my goals.”</blockquote><cite>Jada, Google review</cite></li>
+        <li class="word"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“I had a lot of dark pigmentation after pregnancy &amp; now it’s not what I notice 1st in the mirror anymore!”</blockquote><cite>Jen, Google review</cite></li>
+        <li class="word"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“The treatment gave me the exact results he described. He checked in with me throughout the appointment and made sure I was comfortable.”</blockquote><cite>Lisa, Google review</cite></li>
+        <li class="word"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“After 4 sessions of micro-needling I am seeing a difference in skin texture, even coloring and brightness.”</blockquote><cite>Kassondra, Google review</cite></li>
+        <li class="word"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“He’s so great at educating me on what he recommends versus what I don’t need.”</blockquote><cite>Elia, Google review</cite></li>
+        <li class="word"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“He’s so thorough, always honest and gives great advice without bs’ing me or pushing me to do something.”</blockquote><cite>Matthew, Google review</cite></li>
+        <li class="word"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Dan is a very detailed esthetician and it shows in his work.”</blockquote><cite>Anthony, Google review</cite></li>
+        <li class="word"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Dan is the best. He is kind and explains the process clearly.”</blockquote><cite>Abby, Google review</cite></li>
       </ul>
     </section>
 
