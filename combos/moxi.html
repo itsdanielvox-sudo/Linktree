@@ -256,8 +256,9 @@
   }
 </style>
 <style>
-  .back{display:inline-block;margin-top:max(22px,env(safe-area-inset-top,0px));padding:8px 0;font:600 15px/1 var(--body);color:var(--ink-2);text-decoration:none}
+  .back{position:sticky;top:0;z-index:20;display:block;margin:0 calc(-1 * max(24px,env(safe-area-inset-left,0px)));padding:calc(max(14px,env(safe-area-inset-top,0px)) + 4px) max(24px,env(safe-area-inset-left,0px)) 12px;font:600 15px/1 var(--body);color:var(--ink-2);text-decoration:none;background:linear-gradient(180deg,var(--bg) 72%,rgba(20,16,14,0))}
   .back:hover{color:var(--glow)}
+  .back span{display:inline-block;font-size:22px;line-height:0;transform:translateY(1px);margin-right:4px}
   .title{margin-top:26px;font:italic 500 clamp(46px,13.5vw,96px)/.92 var(--display);letter-spacing:-.025em}
   .title span{display:block;color:transparent;-webkit-background-clip:text;background-clip:text;
     background-image:linear-gradient(100deg,var(--ink) 0 40%,var(--glow-hot) 46%,var(--glow) 50%,var(--glow-hot) 54%,var(--ink) 60% 100%);
@@ -288,7 +289,7 @@
 </head>
 <body>
   <main class="wrap one">
-    <a class="back" href="../">Back to Dan’s links</a>
+    <a class="back" href="../" aria-label="Back"><span aria-hidden="true">‹</span> Back</a>
     <p class="kicker">DiamondGlow +</p>
     <h1 class="title"><span>Moxi or Clear + Brilliant</span></h1>
     <p class="hook">Laser results, with a head start.</p>
@@ -298,5 +299,6 @@
   </main>
   <div class="veil" aria-hidden="true"></div>
   <a class="book" href="https://spaderma.com/pages/book-now" target="_blank" rel="noopener">Book a session</a>
+<script>(function(){var b=document.querySelector(".back");if(!b)return;b.addEventListener("click",function(e){try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back();}}catch(_){}});})();</script>
 </body>
 </html>
