@@ -161,24 +161,6 @@
 
 
 
-  /* ---------- DiamondGlow combos ---------- */
-  .combos{margin-top:44px;animation:arrive 1.2s 2s var(--expo) both}
-  .lede{margin-top:14px;max-width:60ch;font-size:17px;line-height:1.65;color:var(--ink-2)}
-  .combos .group{margin-top:22px;animation:none}
-  .hook{display:block;margin-top:5px;font:400 15px/1.4 var(--body);letter-spacing:0;color:var(--ink-3)}
-  .about.on .hook{color:var(--ink-2)}
-  .serums{margin-top:22px;padding:18px 20px;border-radius:14px;background:var(--bg-2)}
-  .serums-h{font:600 17px/1.3 var(--body);color:var(--glow)}
-  .serums p{margin-top:6px;font-size:15px;line-height:1.55;color:var(--ink-2)}
-  .serum-list div{padding:11px 0;border-top:1px solid var(--line)}
-  .serum-list div:first-child{margin-top:10px}
-  .serum-list dt{font:600 16px/1.3 var(--body);color:var(--ink)}
-  .serum-list dd{margin-top:2px;font-size:15px;line-height:1.5;color:var(--ink-3)}
-  .facts{margin-top:16px}
-  .facts dt{margin-top:14px;font:600 14px/1.3 var(--body);color:var(--glow)}
-  .facts dd{margin-top:3px;font-size:16px;line-height:1.6;color:var(--ink-2)}
-  .combos .fine{margin-top:16px;font-size:15px;line-height:1.5;color:var(--ink-3)}
-
   /* ---------- Results: real before/afters, swiped sideways like his feed ---------- */
   .results{margin-top:44px;animation:arrive 1.2s 2.1s var(--expo) both}
   .h2{font:italic 500 40px/1 var(--display);letter-spacing:-.02em}
@@ -189,17 +171,17 @@
   }
   .strip::-webkit-scrollbar{display:none}
   .case{flex:0 0 88%;scroll-snap-align:start;margin:0}
-  .pair{position:relative;display:grid;gap:3px;border-radius:14px;overflow:hidden;background:var(--bg-2)}
+  .pair{position:relative;display:grid;gap:2px}
   .shot{position:relative;aspect-ratio:2/1;overflow:hidden}
   .shot img{display:block;width:100%;height:100%;object-fit:cover}
   .pair.side{grid-template-columns:1fr 1fr}
   .shot.tall{aspect-ratio:3/4}
+  /* Labels sit on the photo as type, not chips */
   .tag{
-    position:absolute;left:10px;top:10px;padding:5px 10px;border-radius:999px;
-    font:600 13px/1 var(--body);color:var(--ink);background:rgba(20,16,14,.62);
-    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    position:absolute;left:12px;bottom:9px;font:italic 500 22px/1 var(--display);
+    color:var(--ink);text-shadow:0 1px 12px rgba(0,0,0,.65),0 0 2px rgba(0,0,0,.4);
   }
-  .shot.after .tag{color:var(--glow-ink);background:rgba(255,201,163,.9)}
+  .shot.after .tag{color:var(--glow)}
   /* The same treatment light passes over the "after" once, when the card comes into view */
   .shot.after::after{
     content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:0;
@@ -207,22 +189,25 @@
     transform:translateX(-100%);
   }
   .case.seen .shot.after::after{animation:sweep 1.6s .2s cubic-bezier(.45,0,.2,1) both}
-  .case figcaption{margin-top:12px;font-size:15px;line-height:1.45;color:var(--ink-2)}
+  .case figcaption{margin-top:12px;padding-left:12px;border-left:1px solid var(--glow);font-size:15px;line-height:1.45;color:var(--ink-2)}
   .fine{margin-top:12px;font-size:13px;color:var(--ink-3)}
+  .enh{display:inline-block;margin-top:6px;padding:4px 0;font:600 14px/1.2 var(--body);color:var(--glow);text-decoration:none}
+  .enh:hover{text-decoration:underline;text-underline-offset:4px}
   @media (min-width:600px){.case{flex-basis:calc(50% - 6px)}}
 
   /* ---------- Kind words ---------- */
-  .words{list-style:none;margin-top:36px;align-items:stretch}
+  .words{list-style:none;margin-top:44px;gap:24px;align-items:flex-start}
+  /* Reviews read as type: each quote hangs off a hairline, no cards */
   .word{
-    flex:0 0 84%;scroll-snap-align:start;display:flex;flex-direction:column;
-    padding:22px 22px 20px;border-radius:14px;background:var(--bg-2);
+    flex:0 0 80%;scroll-snap-align:start;display:flex;flex-direction:column;
+    padding:2px 0 2px 20px;border-left:1px solid var(--line);
   }
-  .stars{font-size:13px;letter-spacing:3px;color:var(--glow)}
-  .word blockquote{margin-top:12px;font:italic 500 23px/1.3 var(--display);letter-spacing:-.01em;color:var(--glow)}
+  .word blockquote{margin-top:0;font:italic 500 22px/1.3 var(--display);letter-spacing:-.01em;color:var(--glow)}
   .word.xl blockquote{font-size:40px;line-height:1.1}
   .word.lg blockquote{font-size:30px;line-height:1.18}
-  .word.sm blockquote{font-size:20px;line-height:1.34}
-  .word cite{display:block;margin-top:auto;padding-top:16px;font:400 15px/1.4 var(--body);font-style:normal;color:var(--ink-3)}
+  .word.sm{flex-basis:92%}
+  .word.sm blockquote{font-size:19px;line-height:1.36}
+  .word cite{display:block;margin-top:14px;font:400 15px/1.4 var(--body);font-style:normal;color:var(--ink-3)}
   @media (min-width:600px){.word{flex-basis:calc(50% - 6px)}}
   .words{scroll-snap-type:none}
 
@@ -260,7 +245,7 @@
     .hero{min-height:min(76dvh,720px)}
   }
 
-  .wait .hero img,.wait .pass,.wait .ln > span,.wait .bio,.wait .group,.wait .results,.wait .combos,.wait .book,.wait .veil{animation-play-state:paused}
+  .wait .hero img,.wait .pass,.wait .ln > span,.wait .bio,.wait .group,.wait .results,.wait .book,.wait .veil{animation-play-state:paused}
   @keyframes develop{from{opacity:0;transform:scale(1.12)}to{opacity:1;transform:none}}
   @keyframes lift{from{transform:translateY(112%)}to{transform:none}}
   @keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
@@ -310,74 +295,22 @@
         <summary class="row"><span class="t">Modalities</span><svg class="plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12"/></svg></summary>
         <div class="copy"><div class="inner">
           <ul class="mods">
-            <li><span class="mn">DiamondGlow</span><span class="mw">Exfoliates, clears pores and infuses serum in one pass.</span></li>
-            <li><span class="mn">SkinPen Microneedling</span><span class="mw">Builds collagen to smooth scars, texture and fine lines.</span></li>
-            <li><span class="mn">Vivace + RF</span><span class="mw">Microneedling with radiofrequency to firm and tighten.</span></li>
-            <li><span class="mn">Sciton BBL / Moxi</span><span class="mw">Light and laser for sun spots, redness and uneven tone.</span></li>
-            <li><span class="mn">Hydrafacial</span><span class="mw">Deep cleanse, extraction and hydration with no downtime.</span></li>
-            <li><span class="mn">PCA and ViPeel Chemical Peels</span><span class="mw">Resurfaces to fade pigment, calm acne and brighten.</span></li>
-            <li><span class="mn">Clear + Brilliant</span><span class="mw">Gentle laser for pores, tone and early signs of aging.</span></li>
-            <li><span class="mn">Laser Genesis</span><span class="mw">Laser warmth that softens redness, pores and texture.</span></li>
-            <li><span class="mn">PRX Derm Perfexion</span><span class="mw">A needle-free peel that tightens and brightens, no flaking.</span></li>
+            <li><span class="mn">DiamondGlow</span><span class="mw">Exfoliates, clears pores and infuses serum in one pass.</span><a class="enh" href="combos.html">Enhance your treatment</a></li>
+            <li><span class="mn">SkinPen Microneedling</span><span class="mw">Builds collagen to smooth scars, texture and fine lines.</span><a class="enh" href="combos.html#microneedling">Enhance your treatment</a></li>
+            <li><span class="mn">Vivace + RF</span><span class="mw">Microneedling with radiofrequency to firm and tighten.</span><a class="enh" href="combos.html">Enhance your treatment</a></li>
+            <li><span class="mn">Sciton BBL / Moxi</span><span class="mw">Light and laser for sun spots, redness and uneven tone.</span><a class="enh" href="combos.html#moxi">Enhance your treatment</a></li>
+            <li><span class="mn">Hydrafacial</span><span class="mw">Deep cleanse, extraction and hydration with no downtime.</span><a class="enh" href="combos.html">Enhance your treatment</a></li>
+            <li><span class="mn">PCA and ViPeel Chemical Peels</span><span class="mw">Resurfaces to fade pigment, calm acne and brighten.</span><a class="enh" href="combos.html#peel">Enhance your treatment</a></li>
+            <li><span class="mn">Clear + Brilliant</span><span class="mw">Gentle laser for pores, tone and early signs of aging.</span><a class="enh" href="combos.html#moxi">Enhance your treatment</a></li>
+            <li><span class="mn">Laser Genesis</span><span class="mw">Laser warmth that softens redness, pores and texture.</span><a class="enh" href="combos.html#laser-genesis">Enhance your treatment</a></li>
+            <li><span class="mn">PRX Derm Perfexion</span><span class="mw">A needle-free peel that tightens and brightens, with little flaking.</span><a class="enh" href="combos.html#prx">Enhance your treatment</a></li>
           </ul>
         </div></div>
       </details></li>
+      <li><a class="row" href="combos.html"><span class="t">DiamondGlow combos</span></a></li>
     </ul>
 
 
-    <section class="combos" aria-labelledby="combos-h">
-      <h2 class="h2" id="combos-h">DiamondGlow combos</h2>
-      <p class="lede">DiamondGlow is my go-to starting point. It exfoliates, clears out pores and infuses serum into fresh skin, all in one pass. On its own it’s a great reset. Each combo below happens in one visit, and DiamondGlow always goes first, so your skin is clean and prepped for the second treatment to do more.</p>
-      <div class="serums">
-        <h3 class="serums-h">Your serum is picked for your skin</h3>
-        <p>Every DiamondGlow finishes with a serum pressed into freshly exfoliated skin. I pick it based on your concern and what your skin needs. It’s custom.</p>
-        <dl class="serum-list">
-          <div><dt>TNS Advanced+</dt><dd>Fine lines, wrinkles and skin that’s starting to sag.</dd></div>
-          <div><dt>HA5 Hydra Collagen</dt><dd>Dry, dehydrated or rough skin that needs moisture.</dd></div>
-          <div><dt>Pore Purifying</dt><dd>Congested, oily skin and visible redness.</dd></div>
-          <div><dt>Even &amp; Correct</dt><dd>Pigment, dark spots and brightening.</dd></div>
-          <div><dt>Vitamin C</dt><dd>Dull skin and sun damage.</dd></div>
-        </dl>
-      </div>
-      <ul class="group">
-      <li><details class="about combo">
-        <summary class="row"><span class="t">DiamondGlow + Microneedling<span class="hook">Clean slate, then collagen.</span></span><svg class="plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12"/></svg></summary>
-        <div class="copy"><div class="inner">
-          <p>DiamondGlow clears away dead skin and congestion first, so microneedling works on clean, prepped skin. Microneedling then signals your skin to build new collagen.</p>
-          <dl class="facts"><dt>In one visit</dt><dd>DiamondGlow first, then microneedling.</dd><dt>Good for</dt><dd>Acne scars, enlarged pores, rough texture and fine lines.</dd><dt>Why pair them</dt><dd>You leave with the glow from DiamondGlow now, and the smoothing from microneedling keeps building over the next few weeks.</dd></dl>
-        </div></div>
-      </details></li>
-      <li><details class="about combo">
-        <summary class="row"><span class="t">DiamondGlow + Chemical Peel<span class="hook">A more even, deeper refresh.</span></span><svg class="plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12"/></svg></summary>
-        <div class="copy"><div class="inner">
-          <p>DiamondGlow lifts surface buildup so the peel can work more evenly. The peel then goes after pigment, breakouts and dullness.</p>
-          <dl class="facts"><dt>In one visit</dt><dd>DiamondGlow first, then your peel.</dd><dt>Good for</dt><dd>Sun spots, uneven tone, breakouts and skin that looks tired or dull.</dd><dt>Why pair them</dt><dd>Together they can get you brighter, smoother skin than either one alone, and I set the peel strength to what your skin can handle.</dd></dl>
-        </div></div>
-      </details></li>
-      <li><details class="about combo">
-        <summary class="row"><span class="t">DiamondGlow + PRX<span class="hook">Brighter and firmer, with little downtime.</span></span><svg class="plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12"/></svg></summary>
-        <div class="copy"><div class="inner">
-          <p>PRX is a needle-free peel that helps tighten and brighten without heavy peeling. You may see some mild flaking. DiamondGlow preps your skin first so it’s clean and ready to take it in.</p>
-          <dl class="facts"><dt>In one visit</dt><dd>DiamondGlow first, then PRX.</dd><dt>Good for</dt><dd>Fine lines, loss of firmness, dullness, and anyone with an event coming up.</dd><dt>Why pair them</dt><dd>It’s a low-downtime way to look noticeably fresher, fast.</dd></dl>
-        </div></div>
-      </details></li>
-      <li><details class="about combo">
-        <summary class="row"><span class="t">DiamondGlow + Moxi or Clear + Brilliant<span class="hook">Laser results, with a head start.</span></span><svg class="plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12"/></svg></summary>
-        <div class="copy"><div class="inner">
-          <p>Moxi and Clear + Brilliant are lasers that work on tone, texture and early sun damage. Moxi is the stronger of the two and comes with some downtime, so plan around it. DiamondGlow clears and hydrates the surface so your skin is in good shape going in.</p>
-          <dl class="facts"><dt>In one visit</dt><dd>DiamondGlow first, then Moxi or Clear + Brilliant.</dd><dt>Good for</dt><dd>Early sun damage, uneven tone and large pores.</dd><dt>Why pair them</dt><dd>You get the long-term tone and texture work from the laser, plus an instant glow on top.</dd></dl>
-        </div></div>
-      </details></li>
-      <li><details class="about combo">
-        <summary class="row"><span class="t">DiamondGlow + Laser Genesis<span class="hook">Gentle, with little to no downtime.</span></span><svg class="plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12"/></svg></summary>
-        <div class="copy"><div class="inner">
-          <p>Laser Genesis gently warms the skin to help with redness, pores and fine texture. DiamondGlow first cleans and hydrates so your skin looks smooth right away.</p>
-          <dl class="facts"><dt>In one visit</dt><dd>DiamondGlow first, then Laser Genesis.</dd><dt>Good for</dt><dd>Redness, large pores, fine texture, and anyone who can’t take time off.</dd><dt>Why pair them</dt><dd>Both are gentle, so it’s an easy one to fit in, and it can make a visible difference over a series.</dd></dl>
-        </div></div>
-      </details></li>
-      </ul>
-      <p class="fine">Not sure which combo fits your skin? That’s what the consult is for. I’ll tell you honestly if you only need one, or neither.</p>
-    </section>
 
     <section class="results" aria-labelledby="results-h">
       <h2 class="h2" id="results-h">Results</h2>
@@ -417,49 +350,56 @@
           </div>
           <figcaption>Before &amp; After BBL / Moxi</figcaption>
         </figure>
+        <figure class="case">
+          <div class="pair">
+            <div class="shot"><img src="results/bbl2-before.webp" width="900" height="450" loading="lazy" decoding="async" alt="Before: side profile with freckling, sun spots and redness across the cheek and temple."><span class="tag">Before</span></div>
+            <div class="shot after"><img src="results/bbl2-after.webp" width="900" height="450" loading="lazy" decoding="async" alt="After: the same profile with fewer spots, less redness and a more even tone."><span class="tag">After</span></div>
+          </div>
+          <figcaption>Before &amp; After, just 1 BBL / Moxi</figcaption>
+        </figure>
       </div>
       <p class="fine">Results vary.</p>
 
       <ul class="words strip" tabindex="0" aria-label="Client reviews, scroll sideways">
-        <li class="word"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Always kind, never pushy, patiently listens to my concerns and helps develop a plan to reach my goals.”</blockquote><cite>Jada, Google review</cite></li>
-        <li class="word"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“I had a lot of dark pigmentation after pregnancy &amp; now it’s not what I notice 1st in the mirror anymore!”</blockquote><cite>Jen, Google review</cite></li>
-        <li class="word"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“The treatment gave me the exact results he described. He checked in with me throughout the appointment and made sure I was comfortable.”</blockquote><cite>Lisa, Google review</cite></li>
-        <li class="word"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“After 4 sessions of micro-needling I am seeing a difference in skin texture, even coloring and brightness.”</blockquote><cite>Kassondra, Google review</cite></li>
-        <li class="word"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Dan is the best!! He’s so great at educating me on what he recommends versus what I don’t need. Love getting treatments with him.”</blockquote><cite>Elia, Google review</cite></li>
-        <li class="word"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“He’s so thorough, always honest and gives great advice without bs’ing me or pushing me to do something.”</blockquote><cite>Matthew, Google review</cite></li>
-        <li class="word"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Since I started getting micro needling treatments with him I have had an amazing improvement in the overall look of my skin. Thanks Dan!!”</blockquote><cite>Florencia, Google review</cite></li>
-        <li class="word sm"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Dan is a very detailed esthetician and it shows in his work. He’s always readily answered any question and shared thoughts about areas to treat. He’s also thoughtful and profoundly nice.”</blockquote><cite>Anthony, Google review</cite></li>
-        <li class="word"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Dan is phenomenal. He knows my skin well and is always customizing my treatments for the best results.”</blockquote><cite>Christina, Google review</cite></li>
-        <li class="word"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Dan is very knowledgeable, made me feel comfortable and wasn’t judgemental of my poor skin routine choices, provided some great advice on how to get my skin on track!”</blockquote><cite>Samantha, Google review</cite></li>
-        <li class="word"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“He’s wonderful and knowledgable, and keeps me glowing! I have been going to him for 2 years now and I get so many compliments on my skin!”</blockquote><cite>Syndi, Google review</cite></li>
-        <li class="word"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Dan did such a great job of understanding my needs and tailoring treatments to address my concerns! Awesome first experience!”</blockquote><cite>DeAnna, Google review</cite></li>
-        <li class="word"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Dan is the best! He’s knowledgeable about literally everything and makes me feel super comfortable every time I’m there. Can’t recommend him enough!”</blockquote><cite>Danielle, Google review</cite></li>
-        <li class="word"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Highly suggest Dan - I’ve been to him for micro needling, laser hair removal and HydraFacials. Always informed and does a thorough consult. Always leave GLOWING!”</blockquote><cite>Stephen, Google review</cite></li>
-        <li class="word sm"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Dan is very knowledgeable and personable, which I really appreciate. He is always more than happy to answer all of my questions and provide any recommendations. I highly recommend Dan!”</blockquote><cite>Crystal, Google review</cite></li>
-        <li class="word"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Dan is such a great professional. Always feel so well taken care of. He has taken me through a series of skin care firsts -- and i can see the difference.”</blockquote><cite>David, Google review</cite></li>
-        <li class="word"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“My hydra facial was amazing and my skin has never looked better. I will definitely be booking with Dan again!”</blockquote><cite>Gabriel, Google review</cite></li>
-        <li class="word sm"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Dan at SpaDerma is the best! I have seen him multiple times and he always does a great job explaining what the treatments are doing, answering any questions I might have, and making me feel comfortable.”</blockquote><cite>Abigail, Google review</cite></li>
-        <li class="word"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Dan was wonderful throughout the whole process. He took the time to explain all the steps of laser hair removal and made sure I was comfortable throughout.”</blockquote><cite>Kyle, Google review</cite></li>
-        <li class="word sm"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Dan was fantastic and walked me through my entire treatment since it was my first HydraFacial + I’m pregnant. He had great suggestions for ongoing treatments and products too!”</blockquote><cite>Beatriz, Google review</cite></li>
-        <li class="word"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Dan was very informative and gentle. I appreciate all the knowledge he provided on microneedling, it made me comfortable he knew what he was doing.”</blockquote><cite>Morgan, Google review</cite></li>
-        <li class="word"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Dan is awesome!! He explained everything thorough, answered all of my questions, and made my first dermaplaning experience a pleasant one!”</blockquote><cite>Ketty, Google review</cite></li>
-        <li class="word"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“I’ve been seeing Dan for laser hair removal and I’m happy with the results. I look forward to seeing him again for more treatments!”</blockquote><cite>Shaniece, Google review</cite></li>
-        <li class="word"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Dan’s expertise and professionalism made me feel comfortable throughout the process.”</blockquote><cite>Iliana, Google review</cite></li>
-        <li class="word"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Dan is great he explained what he was doing so you’re not surprised. And listens to what you are looking for. He is wonderful!!!”</blockquote><cite>Jill, Google review</cite></li>
-        <li class="word"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Excellent service from start to finish! Dan truly cared about me and listened to my goals for skin care”</blockquote><cite>Dave, Google review</cite></li>
-        <li class="word"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“I love getting my services with Dan, he’s so informative and detail oriented. 10/10 recommend”</blockquote><cite>Kat, Google review</cite></li>
-        <li class="word"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Dan is the best. Gone to him a few times and always feel and look better after i leave.”</blockquote><cite>Maria, Google review</cite></li>
-        <li class="word lg"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Dan is the best. He is kind and explains the process clearly.”</blockquote><cite>Abby, Google review</cite></li>
-        <li class="word lg"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Dan is a total skincare expert and a pleasure to work with!”</blockquote><cite>Scott, Google review</cite></li>
-        <li class="word lg"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Dan gives the BEST HydraFacials! 100% Recommend”</blockquote><cite>Kaitlin, Google review</cite></li>
-        <li class="word lg"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Dan is the best!! Always honest and helpful. Love him!”</blockquote><cite>Ami, Google review</cite></li>
-        <li class="word lg"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Dan is the best! A must book with for your next facial!”</blockquote><cite>Abby, Google review</cite></li>
-        <li class="word lg"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Dan is great! Very efficient and knowledgeable 😊”</blockquote><cite>Adrian, Google review</cite></li>
-        <li class="word xl"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Great services from Dan! 10/10!”</blockquote><cite>Drew, Google review</cite></li>
-        <li class="word xl"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Enjoyed my experience with Dan!”</blockquote><cite>Michelle, Google review</cite></li>
-        <li class="word xl"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Dan Marino is great.”</blockquote><cite>Justin, Google review</cite></li>
-        <li class="word xl"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Dan is always great.”</blockquote><cite>Justin, Google review</cite></li>
-        <li class="word xl"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Dan is great!”</blockquote><cite>Ricky, Google review</cite></li>
+        <li class="word"><blockquote>“Always kind, never pushy, patiently listens to my concerns and helps develop a plan to reach my goals.”</blockquote><cite>Jada, Google review</cite></li>
+        <li class="word"><blockquote>“I had a lot of dark pigmentation after pregnancy &amp; now it’s not what I notice 1st in the mirror anymore!”</blockquote><cite>Jen, Google review</cite></li>
+        <li class="word"><blockquote>“The treatment gave me the exact results he described. He checked in with me throughout the appointment and made sure I was comfortable.”</blockquote><cite>Lisa, Google review</cite></li>
+        <li class="word"><blockquote>“After 4 sessions of micro-needling I am seeing a difference in skin texture, even coloring and brightness.”</blockquote><cite>Kassondra, Google review</cite></li>
+        <li class="word"><blockquote>“Dan is the best!! He’s so great at educating me on what he recommends versus what I don’t need. Love getting treatments with him.”</blockquote><cite>Elia, Google review</cite></li>
+        <li class="word"><blockquote>“He’s so thorough, always honest and gives great advice without bs’ing me or pushing me to do something.”</blockquote><cite>Matthew, Google review</cite></li>
+        <li class="word"><blockquote>“Since I started getting micro needling treatments with him I have had an amazing improvement in the overall look of my skin. Thanks Dan!!”</blockquote><cite>Florencia, Google review</cite></li>
+        <li class="word sm"><blockquote>“Dan is a very detailed esthetician and it shows in his work. He’s always readily answered any question and shared thoughts about areas to treat. He’s also thoughtful and profoundly nice.”</blockquote><cite>Anthony, Google review</cite></li>
+        <li class="word"><blockquote>“Dan is phenomenal. He knows my skin well and is always customizing my treatments for the best results.”</blockquote><cite>Christina, Google review</cite></li>
+        <li class="word"><blockquote>“Dan is very knowledgeable, made me feel comfortable and wasn’t judgemental of my poor skin routine choices, provided some great advice on how to get my skin on track!”</blockquote><cite>Samantha, Google review</cite></li>
+        <li class="word"><blockquote>“He’s wonderful and knowledgable, and keeps me glowing! I have been going to him for 2 years now and I get so many compliments on my skin!”</blockquote><cite>Syndi, Google review</cite></li>
+        <li class="word"><blockquote>“Dan did such a great job of understanding my needs and tailoring treatments to address my concerns! Awesome first experience!”</blockquote><cite>DeAnna, Google review</cite></li>
+        <li class="word"><blockquote>“Dan is the best! He’s knowledgeable about literally everything and makes me feel super comfortable every time I’m there. Can’t recommend him enough!”</blockquote><cite>Danielle, Google review</cite></li>
+        <li class="word"><blockquote>“Highly suggest Dan - I’ve been to him for micro needling, laser hair removal and HydraFacials. Always informed and does a thorough consult. Always leave GLOWING!”</blockquote><cite>Stephen, Google review</cite></li>
+        <li class="word sm"><blockquote>“Dan is very knowledgeable and personable, which I really appreciate. He is always more than happy to answer all of my questions and provide any recommendations. I highly recommend Dan!”</blockquote><cite>Crystal, Google review</cite></li>
+        <li class="word"><blockquote>“Dan is such a great professional. Always feel so well taken care of. He has taken me through a series of skin care firsts -- and i can see the difference.”</blockquote><cite>David, Google review</cite></li>
+        <li class="word"><blockquote>“My hydra facial was amazing and my skin has never looked better. I will definitely be booking with Dan again!”</blockquote><cite>Gabriel, Google review</cite></li>
+        <li class="word sm"><blockquote>“Dan at SpaDerma is the best! I have seen him multiple times and he always does a great job explaining what the treatments are doing, answering any questions I might have, and making me feel comfortable.”</blockquote><cite>Abigail, Google review</cite></li>
+        <li class="word"><blockquote>“Dan was wonderful throughout the whole process. He took the time to explain all the steps of laser hair removal and made sure I was comfortable throughout.”</blockquote><cite>Kyle, Google review</cite></li>
+        <li class="word sm"><blockquote>“Dan was fantastic and walked me through my entire treatment since it was my first HydraFacial + I’m pregnant. He had great suggestions for ongoing treatments and products too!”</blockquote><cite>Beatriz, Google review</cite></li>
+        <li class="word"><blockquote>“Dan was very informative and gentle. I appreciate all the knowledge he provided on microneedling, it made me comfortable he knew what he was doing.”</blockquote><cite>Morgan, Google review</cite></li>
+        <li class="word"><blockquote>“Dan is awesome!! He explained everything thorough, answered all of my questions, and made my first dermaplaning experience a pleasant one!”</blockquote><cite>Ketty, Google review</cite></li>
+        <li class="word"><blockquote>“I’ve been seeing Dan for laser hair removal and I’m happy with the results. I look forward to seeing him again for more treatments!”</blockquote><cite>Shaniece, Google review</cite></li>
+        <li class="word"><blockquote>“Dan’s expertise and professionalism made me feel comfortable throughout the process.”</blockquote><cite>Iliana, Google review</cite></li>
+        <li class="word"><blockquote>“Dan is great he explained what he was doing so you’re not surprised. And listens to what you are looking for. He is wonderful!!!”</blockquote><cite>Jill, Google review</cite></li>
+        <li class="word"><blockquote>“Excellent service from start to finish! Dan truly cared about me and listened to my goals for skin care”</blockquote><cite>Dave, Google review</cite></li>
+        <li class="word"><blockquote>“I love getting my services with Dan, he’s so informative and detail oriented. 10/10 recommend”</blockquote><cite>Kat, Google review</cite></li>
+        <li class="word"><blockquote>“Dan is the best. Gone to him a few times and always feel and look better after i leave.”</blockquote><cite>Maria, Google review</cite></li>
+        <li class="word lg"><blockquote>“Dan is the best. He is kind and explains the process clearly.”</blockquote><cite>Abby, Google review</cite></li>
+        <li class="word lg"><blockquote>“Dan is a total skincare expert and a pleasure to work with!”</blockquote><cite>Scott, Google review</cite></li>
+        <li class="word lg"><blockquote>“Dan gives the BEST HydraFacials! 100% Recommend”</blockquote><cite>Kaitlin, Google review</cite></li>
+        <li class="word lg"><blockquote>“Dan is the best!! Always honest and helpful. Love him!”</blockquote><cite>Ami, Google review</cite></li>
+        <li class="word lg"><blockquote>“Dan is the best! A must book with for your next facial!”</blockquote><cite>Abby, Google review</cite></li>
+        <li class="word lg"><blockquote>“Dan is great! Very efficient and knowledgeable 😊”</blockquote><cite>Adrian, Google review</cite></li>
+        <li class="word xl"><blockquote>“Great services from Dan! 10/10!”</blockquote><cite>Drew, Google review</cite></li>
+        <li class="word xl"><blockquote>“Enjoyed my experience with Dan!”</blockquote><cite>Michelle, Google review</cite></li>
+        <li class="word xl"><blockquote>“Dan Marino is great.”</blockquote><cite>Justin, Google review</cite></li>
+        <li class="word xl"><blockquote>“Dan is always great.”</blockquote><cite>Justin, Google review</cite></li>
+        <li class="word xl"><blockquote>“Dan is great!”</blockquote><cite>Ricky, Google review</cite></li>
       </ul>
     </section>
 
