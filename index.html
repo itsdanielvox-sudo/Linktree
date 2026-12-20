@@ -152,7 +152,46 @@
   .inner p.edu{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--ink-3)}
   .mods{list-style:none;columns:1;column-gap:28px}
   .mods li{break-inside:avoid;padding:13px 0;border-top:1px solid var(--line);font-size:17px;color:var(--ink)}
+  .mn{display:block}
+  .mw{display:block;margin-top:2px;font-size:15px;line-height:1.45;color:var(--ink-3)}
   .mods li:first-child{border-top:0}
+
+
+  /* ---------- Results: real before/afters, swiped sideways like his feed ---------- */
+  .results{margin-top:44px;animation:arrive 1.2s 2.1s var(--expo) both}
+  .h2{font:italic 500 40px/1 var(--display);letter-spacing:-.02em}
+  .strip{
+    display:flex;gap:12px;margin:18px calc(-1 * max(24px,env(safe-area-inset-left,0px))) 0;
+    padding:0 max(24px,env(safe-area-inset-left,0px));overflow-x:auto;scroll-snap-type:x mandatory;
+    scroll-padding:0 max(24px,env(safe-area-inset-left,0px));scrollbar-width:none;overscroll-behavior-x:contain;
+  }
+  .strip::-webkit-scrollbar{display:none}
+  .case{flex:0 0 88%;scroll-snap-align:start;margin:0}
+  .pair{position:relative;display:grid;gap:3px;border-radius:14px;overflow:hidden;background:var(--bg-2)}
+  .shot{position:relative;aspect-ratio:2/1;overflow:hidden}
+  .shot img{display:block;width:100%;height:100%;object-fit:cover}
+  .tag{
+    position:absolute;left:10px;top:10px;padding:5px 10px;border-radius:999px;
+    font:600 13px/1 var(--body);color:var(--ink);background:rgba(20,16,14,.62);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  }
+  .shot.after .tag{color:var(--glow-ink);background:rgba(255,201,163,.9)}
+  /* The same treatment light passes over the "after" once, when the card comes into view */
+  .shot.after::after{
+    content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:0;
+    background:linear-gradient(100deg,transparent 30%,rgba(255,214,184,.5) 50%,transparent 70%);
+    transform:translateX(-100%);
+  }
+  .case.seen .shot.after::after{animation:sweep 1.6s .2s cubic-bezier(.45,0,.2,1) both}
+  .case figcaption{margin-top:12px;font-size:15px;line-height:1.45;color:var(--ink-2)}
+  .fine{margin-top:12px;font-size:13px;color:var(--ink-3)}
+  @media (min-width:600px){.case{flex-basis:calc(50% - 6px)}}
+
+  /* ---------- Kind words ---------- */
+  .words{list-style:none;margin-top:40px}
+  .words li + li{margin-top:28px}
+  .words blockquote{font:italic 500 25px/1.28 var(--display);letter-spacing:-.01em;color:var(--ink)}
+  .words cite{display:block;margin-top:10px;font:400 15px/1.4 var(--body);font-style:normal;color:var(--ink-3)}
 
   /* ---------- Book bar: the one action, always in reach of a thumb ---------- */
   .book{
@@ -188,7 +227,7 @@
     .hero{min-height:min(76dvh,720px)}
   }
 
-  .wait .hero img,.wait .pass,.wait .ln > span,.wait .bio,.wait .group,.wait .book,.wait .veil{animation-play-state:paused}
+  .wait .hero img,.wait .pass,.wait .ln > span,.wait .bio,.wait .group,.wait .results,.wait .book,.wait .veil{animation-play-state:paused}
   @keyframes develop{from{opacity:0;transform:scale(1.12)}to{opacity:1;transform:none}}
   @keyframes lift{from{transform:translateY(112%)}to{transform:none}}
   @keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
@@ -196,6 +235,7 @@
   @keyframes arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   @keyframes rise{from{opacity:0;transform:translate(-50%,24px)}to{opacity:1;transform:translateX(-50%)}}
   @keyframes bloom{0%{transform:scale(1);opacity:1}100%{transform:scale(28);opacity:0}}
+  @keyframes sweep{0%{opacity:0;transform:translateX(-100%)}20%,80%{opacity:1}100%{opacity:0;transform:translateX(100%)}}
   @keyframes glint{0%,82%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
@@ -237,19 +277,46 @@
         <summary class="row"><span class="t">Modalities</span><svg class="plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12"/></svg></summary>
         <div class="copy"><div class="inner">
           <ul class="mods">
-            <li>DiamondGlow</li>
-            <li>SkinPen Microneedling</li>
-            <li>Vivace + RF</li>
-            <li>Sciton BBL / Moxi</li>
-            <li>Hydrafacial</li>
-            <li>PCA and ViPeel Chemical Peels</li>
-            <li>Clear + Brilliant</li>
-            <li>Laser Genesis</li>
-            <li>PRX Derm Perfexion</li>
+            <li><span class="mn">DiamondGlow</span><span class="mw">Exfoliates, clears pores and infuses serum in one pass.</span></li>
+            <li><span class="mn">SkinPen Microneedling</span><span class="mw">Builds collagen to smooth scars, texture and fine lines.</span></li>
+            <li><span class="mn">Vivace + RF</span><span class="mw">Microneedling with radiofrequency to firm and tighten.</span></li>
+            <li><span class="mn">Sciton BBL / Moxi</span><span class="mw">Light and laser for sun spots, redness and uneven tone.</span></li>
+            <li><span class="mn">Hydrafacial</span><span class="mw">Deep cleanse, extraction and hydration with no downtime.</span></li>
+            <li><span class="mn">PCA and ViPeel Chemical Peels</span><span class="mw">Resurfaces to fade pigment, calm acne and brighten.</span></li>
+            <li><span class="mn">Clear + Brilliant</span><span class="mw">Gentle laser for pores, tone and early signs of aging.</span></li>
+            <li><span class="mn">Laser Genesis</span><span class="mw">Laser warmth that softens redness, pores and texture.</span></li>
+            <li><span class="mn">PRX Derm Perfexion</span><span class="mw">A needle-free peel that tightens and brightens, no flaking.</span></li>
           </ul>
         </div></div>
       </details></li>
     </ul>
+
+    <section class="results" aria-labelledby="results-h">
+      <h2 class="h2" id="results-h">Results</h2>
+      <div class="strip" tabindex="0" aria-label="Before and after photos, scroll sideways">
+        <figure class="case">
+          <div class="pair">
+            <div class="shot"><img src="results/forehead-before.webp" width="900" height="450" loading="lazy" decoding="async" alt="Before: forehead with patchy brown sun spots and uneven tone."><span class="tag">Before</span></div>
+            <div class="shot after"><img src="results/forehead-after.webp" width="900" height="450" loading="lazy" decoding="async" alt="After: the same forehead with spots faded and a more even tone."><span class="tag">After</span></div>
+          </div>
+          <figcaption>After 2 Microneedling and 2 ViPeels</figcaption>
+        </figure>
+        <figure class="case">
+          <div class="pair">
+            <div class="shot"><img src="results/profile-before.webp" width="900" height="450" loading="lazy" decoding="async" alt="Before: side profile with sun spots across the temple and cheek."><span class="tag">Before</span></div>
+            <div class="shot after"><img src="results/profile-after.webp" width="900" height="450" loading="lazy" decoding="async" alt="After: the same profile with clearer, more even skin on the temple and cheek."><span class="tag">After</span></div>
+          </div>
+          <figcaption>After 2 Microneedling and 2 ViPeels</figcaption>
+        </figure>
+      </div>
+      <p class="fine">Results vary.</p>
+
+      <!-- PLACEHOLDERS: replace with real client quotes from Dan before merging -->
+      <ul class="words">
+        <li><blockquote>“Client quote goes here.”</blockquote><cite>First name, treatment</cite></li>
+        <li><blockquote>“Second client quote goes here.”</blockquote><cite>First name, treatment</cite></li>
+      </ul>
+    </section>
 
     <ul class="group">
       <li><a class="row" href="https://spaderma.com/collections/products?filter.p.vendor=Alastin&amp;sort_by=manual" target="_blank" rel="noopener">
@@ -303,6 +370,16 @@
         openIt(d);
       });
     });
+  })();
+
+  // Results: mark each case once it's mostly on screen, so its light pass plays there.
+  (function(){
+    var cs=document.querySelectorAll('.case');
+    if(calm||!('IntersectionObserver' in window)){return;}
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target);}
+    });},{threshold:.6});
+    [].forEach.call(cs,function(c){io.observe(c);});
   })();
 
   if(!calm){
